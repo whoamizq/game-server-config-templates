@@ -1,0 +1,30 @@
+# Minecraft Paper Server (Docker Compose v2) with localhost-bound RCON
+# Generate custom stacks & firewall rules: https://servercfghub.com/tools/docker-compose-firewall-generator
+
+services:
+  minecraft:
+    image: itzg/minecraft-server:latest
+    container_name: mc-server
+    restart: unless-stopped
+    tty: true
+    stdin_open: true
+    ports:
+      - "25565:25565/tcp"
+      - "127.0.0.1:25575:25575/tcp"
+    environment:
+      EULA: "TRUE"
+      TYPE: "PAPER"
+      VERSION: "LATEST"
+      MOTD: "My Dedicated Minecraft Server"
+      MAX_PLAYERS: "20"
+      MEMORY: "4G"
+      USE_AIKAR_FLAGS: "TRUE"
+      ENABLE_RCON: "TRUE"
+      RCON_PASSWORD: "ChangeMeRcon2026!"
+      TZ: "UTC"
+    volumes:
+      - ./mc-data:/data
+    deploy:
+      resources:
+        limits:
+          memory: 6G
