@@ -1,0 +1,28 @@
+# Hardened systemd service template for dedicated game servers
+# Copy to /etc/systemd/system/gameserver.service, edit WorkingDirectory & ExecStart, then run:
+#   sudo systemctl daemon-reload && sudo systemctl enable --now gameserver
+
+[Unit]
+Description=Dedicated Game Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=gameserver
+Group=gameserver
+WorkingDirectory=/opt/gameserver
+ExecStart=/opt/gameserver/start.sh
+
+# Auto-revive on crash without spinning in a tight loop
+Restart=on-failure
+RestartSec=10
+
+# Prevent "Too many open files" crashes on modded Minecraft / Rust / Zomboid
+LimitNOFILE=100000
+
+# Give large worlds enough time to flush saves cleanly before SIGKILL
+TimeoutStopSec=45
+
+[Install]
+WantedBy=multi-user.target

@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# Valheim Dedicated Server startup script with Co-op World Modifiers
-# Customize flags visually: https://servercfghub.com/tools/valheim-server-script-generator
+# Valheim Dedicated Server startup script with Co-op World Modifiers (Ashlands+)
+# Password rule: >= 5 characters and must NOT appear anywhere inside -name.
+# Customize flags visually (Linux / Windows / Docker):
+# https://servercfghub.com/tools/valheim-server-script-generator
 
 export templdpath=$LD_LIBRARY_PATH
 export LD_LIBRARY_PATH=./linux64:$LD_LIBRARY_PATH
@@ -13,6 +15,8 @@ echo "Starting Valheim dedicated server... Press Ctrl+C to stop."
   -world "DedicatedWorld" \
   -password "ChangeMe99" \
   -public 1 \
+  -saveinterval 1800 \
+  -backups 4 \
   -modifier resources muchmore \
   -modifier portals casual \
   -setkey playerevents

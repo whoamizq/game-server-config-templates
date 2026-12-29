@@ -1,0 +1,25 @@
+# Project Zomboid Dedicated Server (Docker Compose v2)
+# Public game ports: 16261/udp + 16262/udp (direct connect).
+# Generate custom Docker + firewall rules: https://servercfghub.com/tools/docker-compose-firewall-generator
+
+services:
+  zomboid:
+    image: renegademaster/zomboid-dedicated-server:latest
+    container_name: zomboid-server
+    restart: unless-stopped
+    ports:
+      - "16261:16261/udp"
+      - "16262:16262/udp"
+    environment:
+      SERVER_NAME: "My Zomboid Dedicated Server"
+      MAX_PLAYERS: "16"
+      ADMIN_PASSWORD: "ChangeMeAdmin2026!"
+      PAUSE_EMPTY: "true"
+      AUTO_UPDATE: "true"
+      TZ: "UTC"
+    volumes:
+      - ./zomboid-data:/home/steam/Zomboid
+    deploy:
+      resources:
+        limits:
+          memory: 8G
